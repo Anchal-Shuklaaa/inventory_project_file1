@@ -88,7 +88,7 @@ const getDashboardMetrics = (req, res) => __awaiter(void 0, void 0, void 0, func
             },
         });
         const expenseByCategorySummary = expenseByCategorySummaryRaw.map((item) => (Object.assign(Object.assign({}, item), { amount: item.amount.toString() })));
-        // ✅ Log purchase summary for debugging
+        // Log purchase summary for debugging
         console.log("Purchase Summary to FE:", purchaseSummary);
         res.json({
             popularProducts,

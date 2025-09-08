@@ -1,7 +1,4 @@
 "use strict";
-// // src/controllers/salesController.ts
-// import { Request, Response } from "express";
-// import { PrismaClient } from "@prisma/client";
 var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
     function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
     return new (P || (P = Promise))(function (resolve, reject) {
@@ -19,21 +16,12 @@ const getSalesSummaryByProduct = (req, res) => __awaiter(void 0, void 0, void 0,
     try {
         const sales = yield prisma.sales.findMany({
             include: {
-                product: true, // ✅ include related product
+                product: true,
             },
             orderBy: {
-                date: "desc", // ✅ fix from 'timestamp'
+                date: "desc",
             },
         });
-        // const formatted = sales.map((sale) => ({
-        //   saleId: sale.saleId,
-        //   productId: sale.productId,
-        //   productName: sale.product.name, // ✅ works because of include
-        //   quantity: sale.quantity,
-        //   unitPrice: sale.unitPrice,
-        //   totalAmount: sale.totalAmount,
-        //   date: sale.date, // ✅ use 'date' instead of 'timestamp'
-        // }));
         const formatted = sales.map((sale) => ({
             saleId: sale.saleId,
             productId: sale.productId,
@@ -41,8 +29,8 @@ const getSalesSummaryByProduct = (req, res) => __awaiter(void 0, void 0, void 0,
             quantity: sale.quantity,
             unitPrice: sale.unitPrice,
             totalAmount: sale.totalAmount,
-            date: sale.date, // ✅ was timestamp
-            price: sale.unitPrice, // ✅ ADD this line
+            date: sale.date,
+            price: sale.unitPrice,
         }));
         res.status(200).json(formatted);
     }

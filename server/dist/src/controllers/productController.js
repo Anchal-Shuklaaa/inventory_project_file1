@@ -1,6 +1,4 @@
 "use strict";
-// import { Request, Response } from "express";
-// import { PrismaClient } from "@prisma/client";
 var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
     function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
     return new (P || (P = Promise))(function (resolve, reject) {
@@ -27,7 +25,7 @@ const getProducts = (req, res) => __awaiter(void 0, void 0, void 0, function* ()
                 },
             },
             include: {
-                category: true, // ✅ fix for category filter/display
+                category: true,
             },
         });
         res.json(products);
@@ -41,8 +39,7 @@ exports.getProducts = getProducts;
 // POST /products
 const createProduct = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
     try {
-        const { productId, name, price, stockQuantity, imageUrl, categoryId, // ✅ fix here
-         } = req.body;
+        const { productId, name, price, stockQuantity, imageUrl, categoryId, } = req.body;
         const product = yield prisma.products.create({
             data: {
                 productId,
@@ -53,7 +50,7 @@ const createProduct = (req, res) => __awaiter(void 0, void 0, void 0, function* 
                 categoryId,
             },
             include: {
-                category: true, // ✅ include category after creation
+                category: true,
             },
         });
         res.status(201).json(product);
@@ -64,7 +61,7 @@ const createProduct = (req, res) => __awaiter(void 0, void 0, void 0, function* 
     }
 });
 exports.createProduct = createProduct;
-// ❌ DELETE a product by ID
+// DELETE a product by ID
 const deleteProduct = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
     try {
         const { productId } = req.params;
@@ -86,7 +83,7 @@ const deleteProduct = (req, res) => __awaiter(void 0, void 0, void 0, function* 
     }
 });
 exports.deleteProduct = deleteProduct;
-// 🔄 UPDATE product stock
+// UPDATE product stock
 const updateProductStock = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
     try {
         const { productId } = req.params;

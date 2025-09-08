@@ -1,7 +1,4 @@
 "use strict";
-// // src/routes/orderRoutes.ts
-// import { Router } from "express";
-// import { placeOrder } from "../controllers/orderController";
 var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
     if (k2 === undefined) k2 = k;
     var desc = Object.getOwnPropertyDescriptor(m, k);
@@ -36,12 +33,8 @@ var __importStar = (this && this.__importStar) || (function () {
     };
 })();
 Object.defineProperty(exports, "__esModule", { value: true });
-// const router = Router();
-// router.post("/", placeOrder); // POST /orders
-// export default router;
-// src/routes/orderRoutes.ts
 const express_1 = require("express");
 const orderController = __importStar(require("../controllers/orderController"));
 const router = (0, express_1.Router)();
-router.post("/", orderController.placeOrder); // ✅ safer and avoids import bugs
+router.post("/", orderController.placeOrder);
 exports.default = router;

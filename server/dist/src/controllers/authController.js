@@ -17,11 +17,10 @@ const client_1 = require("@prisma/client");
 const bcrypt_1 = __importDefault(require("bcrypt"));
 const jsonwebtoken_1 = __importDefault(require("jsonwebtoken"));
 const dotenv_1 = __importDefault(require("dotenv"));
-const sendOtp_1 = __importDefault(require("../utils/sendOtp")); // ✅ You must create this utility
+const sendOtp_1 = __importDefault(require("../utils/sendOtp"));
 dotenv_1.default.config();
 const prisma = new client_1.PrismaClient();
 const JWT_SECRET = process.env.JWT_SECRET || 'your_jwt_secret_key';
-// In-memory OTP store (for dev only)
 const otpStore = new Map();
 // -----------------------------
 // Signup Controller

@@ -1,5 +1,4 @@
 "use strict";
-// // prisma/seed.ts
 var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
     function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
     return new (P || (P = Promise))(function (resolve, reject) {
@@ -10,140 +9,6 @@ var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, ge
     });
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-// import { PrismaClient } from "@prisma/client";
-// import { v4 as uuidv4 } from "uuid";
-// import { subDays } from "date-fns";
-// const prisma = new PrismaClient();
-// async function seedBrands() {
-//   const brands = [
-//     { name: "Nike", category: "Shoes" },
-//     { name: "Adidas", category: "Clothing" },
-//     { name: "Puma", category: "Accessories" },
-//   ];
-//   await prisma.brand.deleteMany();
-//   const createdBrands = await Promise.all(
-//     brands.map((brand) =>
-//       prisma.brand.create({
-//         data: {
-//           brandId: uuidv4(),
-//           ...brand,
-//         },
-//       })
-//     )
-//   );
-//   console.log("✅ Seeded Brands");
-//   return createdBrands;
-// }
-// async function seedProducts(brands: { name: string; brandId: string; category: string }[]) {
-//   const sampleProducts = [
-//     {
-//       name: "Nike Running Shoes",
-//       price: 999,
-//       rating: 4.5,
-//       stockQuantity: 50,
-//       imageUrl: "/product1.png",
-//       category: "Shoes",
-//       brandName: "Nike",
-//     },
-//     {
-//       name: "Adidas T-Shirt",
-//       price: 799,
-//       rating: 4.0,
-//       stockQuantity: 100,
-//       imageUrl: "/product2.png",
-//       category: "Clothing",
-//       brandName: "Adidas",
-//     },
-//     {
-//       name: "Puma Water Bottle",
-//       price: 90,
-//       rating: 3.5,
-//       stockQuantity: 200,
-//       imageUrl: "/product3.png",
-//       category: "Accessories",
-//       brandName: "Puma",
-//     },
-//   ];
-//   await prisma.products.deleteMany();
-//   for (const product of sampleProducts) {
-//     const brand = brands.find((b) => b.name === product.brandName);
-//     await prisma.products.create({
-//       data: {
-//         productId: uuidv4(),
-//         name: product.name,
-//         price: product.price,
-//         rating: product.rating,
-//         stockQuantity: product.stockQuantity,
-//         imageUrl: product.imageUrl,
-//         category: product.category,
-//         brandId: brand?.brandId,
-//       },
-//     });
-//   }
-//   console.log("✅ Seeded Products");
-// }
-// async function seedPurchases() {
-//   const products = await prisma.products.findMany();
-//   if (!products.length) {
-//     console.log("⚠️ No products found, skipping purchases.");
-//     return;
-//   }
-//   await prisma.purchases.deleteMany();
-//   const purchases = [];
-//   for (let i = 0; i < 7; i++) {
-//     const product = products[i % products.length];
-//     const quantity = Math.floor(Math.random() * 10) + 1;
-//     const unitCost = Math.floor(Math.random() * 100) + 50;
-//     const totalCost = quantity * unitCost;
-//     purchases.push({
-//       purchaseId: uuidv4(),
-//       productId: product.productId,
-//       quantity,
-//       unitCost,
-//       totalCost,
-//       date: subDays(new Date(), i),
-//     });
-//   }
-//   for (const purchase of purchases) {
-//     await prisma.purchases.create({ data: purchase });
-//   }
-//   console.log("✅ Seeded Purchases");
-// }
-// async function seedSales() {
-//   const products = await prisma.products.findMany();
-//   if (!products.length) return;
-//   await prisma.sales.deleteMany();
-//   for (let i = 0; i < 7; i++) {
-//     const product = products[i % products.length];
-//     const quantity = Math.floor(Math.random() * 5) + 1;
-//     const unitPrice = product.price;
-//     const totalAmount = unitPrice * quantity;
-//     await prisma.sales.create({
-//       data: {
-//         saleId: uuidv4(),
-//         productId: product.productId,
-//         quantity,
-//         unitPrice,
-//         totalAmount,
-//         date: subDays(new Date(), i),
-//       },
-//     });
-//   }
-//   console.log("✅ Seeded Sales");
-// }
-// async function main() {
-//   const brands = await seedBrands();
-//   await seedProducts(brands);
-//   await seedPurchases();
-//   await seedSales();
-// }
-// main()
-//   .catch((err) => {
-//     console.error("❌ Seeding error:", err);
-//   })
-//   .finally(async () => {
-//     await prisma.$disconnect();
-//   });
 const client_1 = require("@prisma/client");
 const uuid_1 = require("uuid");
 const date_fns_1 = require("date-fns");
@@ -162,7 +27,7 @@ function seedCategories() {
                 name: category.name,
             },
         })));
-        console.log("✅ Seeded Categories");
+        console.log("Seeded Categories");
         return createdCategories;
     });
 }
@@ -213,14 +78,14 @@ function seedProducts(categories) {
                 },
             });
         }
-        console.log("✅ Seeded Products");
+        console.log("Seeded Products");
     });
 }
 function seedPurchases() {
     return __awaiter(this, void 0, void 0, function* () {
         const products = yield prisma.products.findMany();
         if (!products.length) {
-            console.log("⚠️ No products found, skipping purchases.");
+            console.log("No products found, skipping purchases.");
             return;
         }
         yield prisma.purchases.deleteMany();
@@ -240,7 +105,7 @@ function seedPurchases() {
                 },
             });
         }
-        console.log("✅ Seeded Purchases");
+        console.log("Seeded Purchases");
     });
 }
 function seedSales() {
@@ -265,7 +130,7 @@ function seedSales() {
                 },
             });
         }
-        console.log("✅ Seeded Sales");
+        console.log("Seeded Sales");
     });
 }
 function main() {
@@ -278,7 +143,7 @@ function main() {
 }
 main()
     .catch((err) => {
-    console.error("❌ Seeding error:", err);
+    console.error("Seeding error:", err);
 })
     .finally(() => __awaiter(void 0, void 0, void 0, function* () {
     yield prisma.$disconnect();
