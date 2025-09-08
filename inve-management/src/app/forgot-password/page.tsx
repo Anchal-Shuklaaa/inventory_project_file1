@@ -15,7 +15,7 @@ const ForgotPasswordPage = () => {
     setMessage('');
 
     try {
-      const res = await fetch('http://localhost:8000/auth/forgot-password', {
+      const res = await fetch('http://https://inventory-project-backend-kryx.onrender.com/auth/forgot-password', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email }),

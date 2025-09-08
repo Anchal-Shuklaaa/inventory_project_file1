@@ -33,7 +33,7 @@ const CartDrawer = () => {
         price: item.price,
       }));
 
-      const res = await fetch("http://localhost:8000/order", {
+      const res = await fetch("http://https://inventory-project-backend-kryx.onrender.com/order", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

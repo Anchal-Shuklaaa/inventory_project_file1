@@ -2,7 +2,7 @@
 import axios from 'axios';
 
 const instance = axios.create({
-  baseURL: 'http://localhost:8000', //backend port
+  baseURL: 'http://https://inventory-project-backend-kryx.onrender.com', //backend port
   withCredentials: true, 
 });
 

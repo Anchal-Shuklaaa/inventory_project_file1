@@ -178,7 +178,7 @@ export default CartPage;
 //     try {
 //       setIsPlacingOrder(true);
 
-//       const response = await fetch("http://localhost:8000/orders/place", {
+//       const response = await fetch("http://https://inventory-project-backend-kryx.onrender.com/orders/place", {
 //         method: "POST",
 //         headers: {
 //           "Content-Type": "application/json",
