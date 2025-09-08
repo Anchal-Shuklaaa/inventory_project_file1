@@ -12,7 +12,7 @@ export async function POST(req: Request) {
     }
 
     // You can now forward to your Express server here
-    const res = await fetch("http://https://inventory-project-backend-kryx.onrender.com/api/whatsapp/send", {
+    const res = await fetch("https://inventory-project-backend-kryx.onrender.com/api/whatsapp/send", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

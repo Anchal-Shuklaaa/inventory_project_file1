@@ -17,7 +17,7 @@ const SignupPage = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
-      const res = await fetch('http://https://inventory-project-backend-kryx.onrender.com/auth/signup', {
+      const res = await fetch('https://inventory-project-backend-kryx.onrender.com/auth/signup', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(form),
